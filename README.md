@@ -11,8 +11,8 @@ Hands-on lab exploring Google's generative AI capabilities using **Vertex AI Ima
 
 | Task | Script | Description |
 |------|--------|-------------|
-| 1 | `task1_analyze_bouquet_image.py` | Analyzes a bouquet image using **Gemini 2.0 Flash** and generates streaming birthday wishes based on the flowers detected. |
-| 2 | `task2_generate_bouquet_image.py` | Generates a bouquet image (2 sunflowers + 3 roses) using **Imagen 3.0** and saves it locally. |
+| 1 | `task1_generate_bouquet_image.py` | Generates a bouquet image (2 sunflowers + 3 roses) using **Imagen 3.0** and saves it locally. |
+| 2 | `task2_analyze_bouquet_image.py` | Analyzes a bouquet image using **Gemini 2.0 Flash** and generates streaming birthday wishes based on the flowers detected. |
 
 ## Prerequisites
 
@@ -30,14 +30,14 @@ pip3 install google-cloud-aiplatform google-genai Pillow
 
 ## Module Usage
 
-- `google-cloud-aiplatform`: Provides the Vertex AI SDK used by `task2_generate_bouquet_image.py` (`vertexai` + `ImageGenerationModel`) to call Imagen 3.0 and generate images.
-- `google-genai`: Provides the Google Gen AI client used by `task1_analyze_bouquet_image.py` (`genai.Client`, `Part`) to send image + prompt to Gemini 2.0 Flash and stream text output.
+- `google-cloud-aiplatform`: Provides the Vertex AI SDK used by `task1_generate_bouquet_image.py` (`vertexai` + `ImageGenerationModel`) to call Imagen 3.0 and generate images.
+- `google-genai`: Provides the Google Gen AI client used by `task2_analyze_bouquet_image.py` (`genai.Client`, `Part`) to send image + prompt to Gemini 2.0 Flash and stream text output.
 - `Pillow`: Image-processing library dependency used by the image SDK stack and useful for local image handling workflows.
 
 ## Example: Use AI Studio for Code + Debugging
 
 1. Open the shared prompt in AI Studio.
-2. Ask AI Studio to generate the two scripts for this lab (`task2_generate_bouquet_image.py`, then `task1_analyze_bouquet_image.py`).
+2. Ask AI Studio to generate the two scripts for this lab (`task1_generate_bouquet_image.py`, then `task2_analyze_bouquet_image.py`).
 3. Paste generated code into local files and run with Python 3.
 4. If you get an error, copy the full traceback into AI Studio and ask for a fix.
 5. Apply the fix, rerun, and repeat until both scripts run successfully.
@@ -59,23 +59,23 @@ Please provide a minimal fix and explain why it failed.
 
 ## Usage
 
-### Task 2 — Generate a Bouquet Image
 
-Run this first to create the image that Task 1 will analyze:
+
+### Task 1 (generator) — `task1_generate_bouquet_image.py`
 
 ```bash
 python3 task2_generate_bouquet_image.py
 ```
 
-This generates `bouquet_challenge.jpg` in the current directory using the Imagen 3.0 model.
+Generates `bouquet_challenge.jpg` in the current directory using the Imagen 3.0 model.
 
-### Task 1 — Analyze the Bouquet Image
+### Task 2 (analyzer) — `task2_analyze_bouquet_image.py`
 
 ```bash
 python3 task1_analyze_bouquet_image.py
 ```
 
-This reads `bouquet_challenge.jpg`, sends it to Gemini 2.0 Flash, and streams a poetic birthday wish based on the flowers in the image.
+Reads the previously created `bouquet_challenge.jpg`, sends it to Gemini 2.0 Flash, and streams a poetic birthday wish based on the flowers in the image.
 
 ## Reference
 
